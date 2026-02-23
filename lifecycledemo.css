@@ -1,0 +1,194 @@
+/* Component Container */
+.lifecycle-container {
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* Lifecycle Hooks Grid */
+.lifecycle-hooks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.lifecycle-hook {
+    background: #f3f3f3;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lifecycle-hook:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hook-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #080707;
+}
+
+.hook-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #3e3e3c;
+}
+
+/* Log Container */
+.log-container {
+    max-height: 500px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+}
+
+/* Log Entry */
+.log-entry {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: #fafaf9;
+    border-left: 3px solid #0176d3;
+    border-radius: 0.25rem;
+    transition: background 0.2s ease;
+}
+
+.log-entry:hover {
+    background: #f3f2f2;
+}
+
+/* Dynamic border colors based on lifecycle hook */
+.log-entry[data-color="orange"] {
+    border-left-color: #ff9933;
+}
+
+.log-entry[data-color="red"] {
+    border-left-color: #ff3333;
+}
+
+.log-entry[data-color="blue"] {
+    border-left-color: #3333ff;
+}
+
+.log-entry[data-color="purple"] {
+    border-left-color: #9933ff;
+}
+
+.log-entry[data-color="green"] {
+    border-left-color: #33cc33;
+}
+
+/* Log Badge */
+.log-badge {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0176d3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+}
+
+/* Log Content */
+.log-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.log-hook {
+    font-size: 0.875rem;
+    color: #080707;
+    font-weight: 600;
+}
+
+.log-timestamp {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+
+.log-message {
+    font-size: 0.875rem;
+    color: #3e3e3c;
+    line-height: 1.4;
+}
+
+/* Button Styles */
+.demo-button {
+    margin-right: 0.5rem;
+}
+
+/* Status Badge Colors */
+lightning-badge[variant="true"] {
+    background-color: #2e844a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .lifecycle-hooks-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .slds-grid {
+        display: block;
+    }
+    
+    .slds-col {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Animation for new logs */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.log-entry {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Scrollbar Styling */
+.log-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.log-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Info Box */
+.slds-theme_info {
+    background-color: #e8f4f9;
+    border-left: 3px solid #0176d3;
+}
